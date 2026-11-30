@@ -1,0 +1,17 @@
+---
+/* A scroll target for content that no longer carries a heading of its own.
+
+   The project pages were regrouped under one fixed set of headings, which
+   merged several sections together. The Route at the top of the signage page
+   still links a reader straight to each stage, so those stages keep their
+   original ids here even though the heading above them has gone.
+
+   It renders nothing: a zero-height block that only exists to be scrolled to,
+   with the same scroll margin a section has so the text does not land flush
+   against the top of the window. */
+const { id } = Astro.props;
+---
+<span class="anchor" id={id} aria-hidden="true"></span>
+<style>
+  .anchor { display: block; height: 0; scroll-margin-top: var(--space-7); }
+</style>

@@ -64,7 +64,7 @@ improve it.
 
 </Stop>
 
-<Stop label="Stop 03" title="Problem framing" href="#framing">
+<Stop label="Stop 03" title="Problem framing" href="#process">
 
 A literature review, looking into why passengers struggle with bus signs in the first
 place.
@@ -85,14 +85,14 @@ Translating legibility into geometry and pixel data, in order to see whether Joh
 
 </Stop>
 
-<Stop label="Stop 06" title="Passenger opinion" href="#survey">
+<Stop label="Stop 06" title="Passenger opinion" href="#exploration">
 
 A survey asking what people want shown, and how much of it they can actually read off a
 scrolling sign.
 
 </Stop>
 
-<Stop label="Terminus" title="Findings and future work" href="#findings">
+<Stop label="Terminus" title="Findings and future work" href="#impact">
 
 What the four experiments agreed on, and the four design rules that came out of them in
 the end.
@@ -100,6 +100,10 @@ the end.
 </Stop>
 
 </Route>
+
+</Section>
+
+<Section id="process" label="Process">
 
 <div class="prose">
 
@@ -123,6 +127,8 @@ signage supports.
 
 <div class="prose">
 
+<Anchor id="light" />
+
 I compared a printed sign against an LED sign at UCL's PEARL facility, measuring
 the light each emits from its white letters and black background, and the light
 falling onto it.
@@ -141,11 +147,9 @@ exactly the same conditions.
   <li>Black cloth under the LED screen to reduce reflections</li>
 </ul>
 
-</Section>
-
-<Section id="process" label="Process">
-
 <div class="prose">
+
+<Anchor id="fonts" />
 
 Using MATLAB's regionprops, I calculated area, eccentricity and circularity for
 every character in Shoreditch 388, then drew a horizontal line through the text
