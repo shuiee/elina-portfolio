@@ -60,6 +60,16 @@ checked yourself:
   document.fonts.ready`, then `img.decode()`), or you will photograph a
   half-rendered page and think the change failed.
 
+## public/portfolio/ is an archive, not dead weight
+
+Only pages 16 to 18 are rendered, by Handball Arena. Pages 1 to 15 are no
+longer referenced by any project: the written pages replaced their deck
+slides, Patchwork lost its deck when it was rewritten, and transport lost
+its appendix on 2026-11-29. Elina asked for them to stay as the archive.
+
+**Do not delete them to save the 2.5MB.** They are the source the figures on
+the written pages were cut from, and the only copy in the repo.
+
 ## Giving her work
 
 She asks for a draft before anything is committed. Show the rendered result,
