@@ -1,7 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import { href } from '../lib/url.js';
-import Arrow from '../components/Arrow.astro';
 ---
 <Base title="About" description="Engineer moving from civil and structural engineering in energy into product design and design strategy.">
   <div class="page about">
@@ -9,80 +7,50 @@ import Arrow from '../components/Arrow.astro';
       <h1 class="script about__title">About</h1>
     </header>
 
-    <div class="about__grid">
-      <div class="prose about__body">
-        {/* The opening is set bold rather than at lede size: it is a lead-in to
-            the paragraphs under it, not a display line standing apart from
-            them. */}
-        <p class="lede lede--small about__intro">
-          Hi, I&rsquo;m Elina. I&rsquo;m an engineer who thinks like a designer: curious
-          about why something is being built, and pragmatic about the details that decide
-          whether it works.
-        </p>
+    <div class="prose about__body">
+      {/* The opening is set bold rather than at lede size: it is a lead-in to
+          the paragraphs under it, not a display line standing apart from
+          them. */}
+      <p class="lede lede--small about__intro">
+        Hi, I&rsquo;m Elina. I&rsquo;m an engineer who thinks like a designer: curious
+        about why something is being built, and pragmatic about the details that decide
+        whether it works.
+      </p>
 
-        <p>
-          Almost everything I have built professionally so far existed as drawings or
-          specifications, and was constructed by other people at a scale no one person
-          holds in their head.
-        </p>
+      <p>
+        Almost everything I have built professionally so far existed as drawings or
+        specifications, and was constructed by other people at a scale no one person
+        holds in their head.
+      </p>
 
-        <p>
-          The parts I was best at were bridging gaps: turning a vague client requirement
-          into something a team could build against, and turning a technical constraint
-          into a decision someone could take.
-        </p>
+      <p>
+        The parts I was best at were bridging gaps: turning a vague client requirement
+        into something a team could build against, and turning a technical constraint
+        into a decision someone could take.
+      </p>
 
-        <p>
-          I can build the model, run the analysis and verify it by hand, which makes me
-          useful earlier than the point where a concept usually gets handed over.
-        </p>
+      <p>
+        I can build the model, run the analysis and verify it by hand, which makes me
+        useful earlier than the point where a concept usually gets handed over.
+      </p>
 
-        <p>
-          I also grew up exposed to multiple cultures, which gives me a second reference
-          point for what counts as a problem rather than just the way things are done. It
-          shows in how I work with people as much as in what I notice.
-        </p>
+      <p>
+        I also grew up exposed to multiple cultures, which gives me a second reference
+        point for what counts as a problem rather than just the way things are done. It
+        shows in how I work with people as much as in what I notice.
+      </p>
 
-        <p>
-          I moved because, while cost and programme are real constraints, a solution can
-          satisfy both and still land badly on the people who have to live with it.
-        </p>
+      <p>
+        I&rsquo;m shifting into design engineering because, while cost and programme are
+        real constraints, a solution can satisfy both and still land badly on the
+        people who have to live with it.
+      </p>
 
-        <p>
-          I&rsquo;m now studying Design Engineering at Harvard University, a programme
-          between the Graduate School of Design and the School of Engineering and Applied
-          Sciences.
-        </p>
-
-      </div>
-
-      <aside class="about__side">
-        {/* Temporarily removed at Elina's request. Put back by uncommenting.
-        <div class="about__card">
-          <p class="eyebrow">Looking for</p>
-          <p>Summer 2027 internships in product design engineering, design technology, and hardware or systems design.</p>
-        </div>
-        */}
-        <div class="about__card">
-          <p class="eyebrow">Contact</p>
-          <dl class="about__contact">
-            <dt>Email, personal</dt>
-            <dd><a href="mailto:elinahsyj@gmail.com">elinahsyj@gmail.com</a></dd>
-
-            <dt>Email, Harvard</dt>
-            <dd><a href="mailto:elina_lee@mde.harvard.edu">elina_lee@mde.harvard.edu</a></dd>
-
-            <dt>LinkedIn</dt>
-            <dd><a href="https://linkedin.com/in/ejl25" rel="me">linkedin.com/in/ejl25</a></dd>
-
-            {/* GitHub, taken down for now at Elina's request.
-            <dt>GitHub</dt>
-            <dd><a href="https://github.com/shuiee" rel="me">github.com/shuiee</a></dd>
-            */}
-          </dl>
-        </div>
-        <p><a href={href('/more/')}>Full CV <Arrow dir="right" /></a></p>
-      </aside>
+      <p>
+        I&rsquo;m now studying Design Engineering at Harvard University, a programme
+        between the Graduate School of Design and the School of Engineering and Applied
+        Sciences.
+      </p>
     </div>
   </div>
 </Base>
@@ -99,28 +67,10 @@ import Arrow from '../components/Arrow.astro';
     letter-spacing: -0.01em;
     margin: var(--space-4) 0 var(--space-7);
   }
-  .about__grid { display: grid; gap: var(--space-8); }
-  @media (min-width: 950px) {
-    .about__grid { grid-template-columns: minmax(0, 1fr) 260px; gap: var(--space-10); }
-  }
   .about__body h2 {
     font-size: var(--size-5);
     margin-top: var(--space-8);
     padding-top: var(--space-5);
     border-top: var(--border-hair) solid var(--rule);
   }
-  .about__side { display: grid; gap: var(--space-5); align-content: start; font-size: var(--size-2); }
-  .about__card { border-top: var(--border-mark) solid var(--ink); padding-top: var(--space-3); }
-  .about__card p + p { margin-top: var(--space-2); }
-
-  /* Labelled so a reader can tell at a glance which address is which. */
-  .about__contact { margin: var(--space-3) 0 0; }
-  .about__contact dt {
-    font-size: var(--size-1);
-    letter-spacing: var(--track-label);
-    text-transform: uppercase;
-    color: var(--ink-quiet);
-  }
-  .about__contact dd { margin: var(--space-1) 0 0; word-break: break-word; }
-  .about__contact dd + dt { margin-top: var(--space-4); }
 </style>
