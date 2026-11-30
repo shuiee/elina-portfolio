@@ -10,6 +10,15 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
 
+  /* Reserve the scrollbar's gutter whether or not the page scrolls. The page
+     container is centred, so without this a short page (More) has 7px more
+     width to centre in than a long one (About) and the whole column lands 7px
+     to the right of where it sits everywhere else. Invisible on its own page,
+     obvious as a jump when you move between the two. No effect where the
+     scrollbar is an overlay, which is the macOS default; this is for Windows
+     and for anyone who has set scrollbars to always show. */
+  scrollbar-gutter: stable;
+
   /* The ruled ground. It lives on the root rather than on <body> so it covers
      the full canvas even when a page is shorter than the viewport, and so the
      tiling origin is the top of the document rather than the top of a box
@@ -219,6 +228,19 @@ hr {
 .prose > h3,
 .prose > blockquote { max-width: var(--measure); }
 .prose > * + * { margin-top: var(--space-5); }
+
+/* A text-only page opts the CONTAINER into the measure as well. --measure is
+   62ch, and ch resolves against each element's own type, so a child set larger
+   than the body gets a wider column from the same token: the bold opening on
+   About is 21px, where 62ch is 844px against the body's 715px. On a page with
+   nothing but prose that reads as two column widths on one page, and as a
+   wider column than More. Capping the container resolves 62ch once, at the
+   container's 18px, and every child inherits that edge.
+
+   Deliberately opt-in rather than folded into .prose: a project page needs the
+   container uncapped so a gallery or a full-width exhibit can use the whole
+   column, which is what the rule above is for. */
+.prose--measured { max-width: var(--measure); }
 
 /* Running text is set on the ruling's own step rather than on a ratio, so the
    lines keep a fixed relationship to the lines of type instead of sliding
