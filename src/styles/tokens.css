@@ -186,6 +186,26 @@
   --rule-step:  28px;
   --ink-wash:   rgba(60, 50, 38, 0.07);
 
+  /* ----------------------------------------------------------- marker mark
+     The hand-drawn green stroke Elina uses on slide 1 of portfolio_v3 to mark
+     a phrase inside a sentence. The SHAPE is traced from that slide and lives
+     in base.css as a mask; this is the only place its colour is set.
+
+     The colour is PANTONE 17-6154 TCX Green Bee, asked for on 2026-11-30.
+     #008C4E is the sRGB simulation Pantone publishes for it, so this is an
+     approximation of an ink, not the ink.
+
+     Her own Figma stroke is #0CA614, a brighter, grassier green. Green Bee is
+     kept because she named it, and because it is the stronger mark: 4.21:1
+     against --paper where #0CA614 is 3.15:1, both measured. The mark is
+     decoration, not type, so 3:1 is the floor either way — Green Bee simply
+     has more room under it.
+
+     This is a stroke beside the words, not a wash behind them, so unlike the
+     50% highlight it replaced it puts nothing between ink and paper: body
+     contrast stays at the full 18.4:1. */
+  --mark-ink:   #008C4E;
+
   --measure:      62ch;     /* max line length for body prose */
 
   /* -------------------------------------------------------------- spacing

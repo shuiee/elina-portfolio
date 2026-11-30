@@ -1,7 +1,7 @@
 ---
 /* The "More" page. Elina asked on 2026-11-27 for the CV to come off it while
-   she decides what this page is actually for, so it is deliberately a title
-   and nothing else. Nothing has been invented to fill it.
+   she decides what this page is actually for. It now carries a short block she
+   wrote on 2026-11-29, and nothing else. Nothing here has been invented.
 
    The CV that used to be here — education, design projects, professional
    experience and the skills table, with all its data — is in git. To bring any
@@ -15,6 +15,19 @@ import Base from '../layouts/Base.astro';
     <header class="more__head">
       <h1 class="script more__title">More</h1>
     </header>
+
+    <div class="prose more__body">
+      <p>
+        Outside of work and studies, I enjoy travelling, anything sports-related
+        including playing basketball (and more recently, volleyball) and watching
+        sports, and photography.
+      </p>
+
+      <p>
+        Still curious? Feel free to
+        <a class="mark" href="mailto:elinahsyj@gmail.com">reach out</a>!
+      </p>
+    </div>
   </div>
 </Base>
 
@@ -30,4 +43,5 @@ import Base from '../layouts/Base.astro';
     letter-spacing: -0.01em;
     margin-top: var(--space-4);
   }
+  .more__body { margin-top: var(--space-7); }
 </style>
