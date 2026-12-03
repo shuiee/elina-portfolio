@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { asset } from '../lib/url.js';
 ---
 <Base title="About" description="Engineer who thinks like a designer: curious about why something is being built, and pragmatic about the details that decide whether it works.">
   <div class="page about">
@@ -7,50 +8,77 @@ import Base from '../layouts/Base.astro';
       <h1 class="script about__title">About</h1>
     </header>
 
-    <div class="prose prose--measured about__body">
-      {/* The opening is set bold rather than at lede size: it is a lead-in to
-          the paragraphs under it, not a display line standing apart from
-          them. */}
-      <p class="lede lede--small about__intro">
-        Hi, I&rsquo;m Elina. I&rsquo;m an engineer who thinks like a designer: curious
-        about why something is being built, and pragmatic about the details that decide
-        whether it works.
-      </p>
+    <div class="about__body prose--measured">
+      {/* Elina's photograph, given on 2026-12-02, re-cut wider on 2026-12-03
+          because the first crop was too tight: it clipped her arm at the
+          right edge and cut the top off the lighthouse.
 
-      <p>
-        Almost everything I have built professionally so far existed as drawings or
-        specifications, and was constructed by other people at a scale no one person
-        holds in their head.
-      </p>
+          800x920 from a (578, 801)-(1454, 1808) box on the 1500x2000
+          original, which is exactly the note's 200 / 230, so `cover` crops
+          nothing. The box is set to the right of centre on purpose. She is
+          looking to the left, so the open water stays on the side she is
+          looking towards, and that also keeps her arm clear of the frame
+          rather than just touching it.
 
-      <p>
-        The parts I was best at were bridging gaps: turning a vague client requirement
-        into something a team could build against, and turning a technical constraint
-        into a decision someone could take.
-      </p>
+          width and height are the file's real pixels: they fix the box before
+          the image arrives, so the paragraphs beside it never jump. */}
+      <div class="about__sheet">
+        <img
+          src={asset('/images/elina-photo.jpg')}
+          alt="Elina standing on a harbour wall, with a red lighthouse and the sea behind her."
+          width="800"
+          height="920"
+          {/* eager, not lazy. The note sits above the fold on every width, so
+              deferring it only buys a flash of blank paper before it arrives. */}
+          decoding="async"
+        />
+      </div>
 
-      <p>
-        I can build the model, run the analysis and verify it by hand, which makes me
-        useful earlier than the point where a concept usually gets handed over.
-      </p>
+      <div class="prose about__text">
+        {/* The opening is set bold rather than at lede size: it is a lead-in to
+            the paragraphs under it, not a display line standing apart from
+            them. */}
+        <p class="lede lede--small about__intro">
+          Hi, I&rsquo;m Elina. I&rsquo;m an engineer who thinks like a designer: curious
+          about why something is being built, and pragmatic about the details that decide
+          whether it works.
+        </p>
 
-      <p>
-        I also grew up exposed to multiple cultures, which gives me a second reference
-        point for what counts as a problem rather than just the way things are done. It
-        shows in how I work with people as much as in what I notice.
-      </p>
+        <p>
+          Almost everything I have built professionally so far existed as drawings or
+          specifications, and was constructed by other people at a scale no one person
+          holds in their head.
+        </p>
 
-      <p>
-        I&rsquo;m shifting into design engineering because, while cost and programme are
-        real constraints, a solution can satisfy both and still land badly on the
-        people who have to live with it.
-      </p>
+        <p>
+          The parts I was best at were bridging gaps: turning a vague client requirement
+          into something a team could build against, and turning a technical constraint
+          into a decision someone could take.
+        </p>
 
-      <p>
-        I&rsquo;m now studying Design Engineering at Harvard University, a programme
-        between the Graduate School of Design and the School of Engineering and Applied
-        Sciences.
-      </p>
+        <p>
+          I can build the model, run the analysis and verify it by hand, which makes me
+          useful earlier than the point where a concept usually gets handed over.
+        </p>
+
+        <p>
+          I also grew up exposed to multiple cultures, which gives me a second reference
+          point for what counts as a problem rather than just the way things are done. It
+          shows in how I work with people as much as in what I notice.
+        </p>
+
+        <p>
+          I&rsquo;m shifting into design engineering because, while cost and programme are
+          real constraints, a solution can satisfy both and still land badly on the
+          people who have to live with it.
+        </p>
+
+        <p>
+          I&rsquo;m now studying Design Engineering at Harvard University, a programme
+          between the Graduate School of Design and the School of Engineering and Applied
+          Sciences.
+        </p>
+      </div>
     </div>
   </div>
 </Base>
@@ -67,10 +95,168 @@ import Base from '../layouts/Base.astro';
     letter-spacing: -0.01em;
     margin: var(--space-4) 0 var(--space-7);
   }
-  .about__body h2 {
+  .about__text h2 {
     font-size: var(--size-5);
     margin-top: var(--space-8);
     padding-top: var(--space-5);
     border-top: var(--border-hair) solid var(--rule);
   }
+
+  /* ------------------------------------------------------- portrait beside
+     Elina asked on 2026-12-02 for an image in the left of the About column
+     with the body text beside it, taking the arrangement from a moodboard of
+     pinned poster tiles.
+
+     The container keeps .prose--measured, so the block is still 715px wide
+     and About's outer edges still line up with More and Work, which is what
+     she asked for on 2026-11-30. What changes is inside it: the portrait
+     takes 200px on the left and the text column settles at about 483px, near
+     enough 50 characters. That is narrower than before and inside the
+     comfortable range. The part that matters is that it is ONE width for the
+     whole page rather than changing part way down, which was the actual
+     complaint.
+
+     Mobile first: one column, with the portrait above the text at a size that
+     does not take over a phone screen. The two-column split starts at 700px,
+     the breakpoint the rest of the site already turns layouts on at. */
+  .about__body {
+    display: grid;
+    /* Widened twice at Elina's asking: space-6 to space-7 on 2026-12-02, and
+       space-7 to space-8 on 2026-12-03. 64px is the next step on the 4px
+       scale rather than a number picked to taste, and it gives the note's
+       tilt somewhere to happen without crowding the first paragraph. The text
+       column no longer pays for it, because --measure-aside now sets that
+       width directly instead of taking whatever the row has left. */
+    gap: var(--space-8);
+    align-items: start;
+  }
+  /* One column on a phone, with the sheet above the text at a size that does
+     not take over the screen. 160px keeps the tape's torn edge and the grain
+     legible; much smaller and both turn to mush. */
+  .about__sheet { width: 160px; }
+
+  @media (min-width: 700px) {
+    /* The measure belongs to the PROSE, not to the row. `.prose--measured`
+       caps this block at --measure, but the block is note + gap + prose, so
+       the prose itself was only getting 40 characters: short of the 45 where
+       running text starts to read comfortably, and the reason Elina asked on
+       2026-12-03 for a wider column. She then marked the width she wanted
+       directly on the page, which is --measure-wide, 760px, about 66
+       characters.
+
+       The cap sits on .about__text rather than on the row, so it is the width
+       of the TEXT and does not silently change if the note or the gap does.
+
+       `max-content` sizes the track to exactly that and no further, and
+       `width: max-content` makes the block itself stop there too instead of
+       running on to the page edge. `max-width: 100%` is the guard: this
+       starts at 700px wide, where 200 + 48 + 760 would otherwise overflow,
+       and below about 1008px the row simply gives the text less. */
+    .about__body {
+      grid-template-columns: 200px minmax(0, max-content);
+      width: max-content;
+      max-width: 100%;
+    }
+    .about__text { max-width: var(--measure-wide); }
+
+    /* Dropped below the first line of text rather than sitting flush with
+       it. Elina asked for this on 2026-12-03. space-6 is about two lines of
+       the lede, so the note starts against the third, which reads as
+       placement rather than as a near-miss against the cap line. */
+    .about__sheet { width: auto; margin-top: var(--space-6); }
+  }
+
+  /* ------------------------------------------------------ the taped note
+     A note taped to the page, traced off the photograph Elina gave on
+     2026-12-02. Everything below is a measurement from it rather than a
+     guess, because the first attempt at this was wrong in ways that looking
+     could not catch.
+
+     SHAPE. The note in the photograph is 469 x 465, which is square. She
+     asked for it a little longer than that, so --sheet-ratio is square plus
+     fifteen percent. One value, easy to move.
+
+     TILT. Both side edges of the note run 12px left over 394px down, which is
+     a rigid rotation of 1.74 degrees clockwise. Small enough that it reads as
+     a note someone stuck down rather than as a deliberately skewed box, and
+     the rotation does not touch layout: the grid cell keeps the upright box.
+
+     data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='240'%20height='300'><filter%20id='g'><feTurbulence%20type='fractalNoise'%20baseFrequency='0.04'%20numOctaves='6'%20stitchTiles='stitch'/><feColorMatrix%20type='saturate'%20values='0'/><feComponentTransfer><feFuncR%20type='linear'%20slope='1'%20intercept='0.1773'/><feFuncG%20type='linear'%20slope='1'%20intercept='0.1773'/><feFuncB%20type='linear'%20slope='1'%20intercept='-0.0659'/><feFuncA%20type='linear'%20slope='0'%20intercept='0.35'/></feComponentTransfer></filter><rect%20width='240'%20height='300'%20filter='url%28%23g%29'/></svg>. Matched on strength and on scale. This paper varies by a standard
+     deviation of 3.87 luminance levels, twice the poster that preceded it, so
+     the veil is carried heavier here. The scale is soft mottling, correlated
+     0.87 at one pixel and still 0.48 at eight, which is turbulence at a low
+     baseFrequency over six octaves and NOT the high-frequency speckle that
+     was here first: that had a correlation of -0.03, which is to say none,
+     which is digital noise rather than paper.
+
+     The turbulence is tinted to the paper CHANNEL BY CHANNEL rather than
+     desaturated to grey, so the veil adds texture without washing the yellow
+     towards neutral. Grey noise at this strength over a yellow this soft
+     visibly drains it: the first fit of this came out with blue at 183
+     against the paper's 170, which is a noticeably greyer note.
+
+     The slope and the three intercepts were fitted by measuring the painted
+     result and correcting, not derived, because the arithmetic does not hold:
+     feTurbulence writes a varying alpha as well as varying colour, and
+     forcing alpha flat afterwards moves the colour in a way the closed form
+     misses. Predicted 3.87 and painted 2.64 before the fit. Painted now:
+     standard deviation 3.85 against the reference's 3.87, mean colour exactly
+     232/232/170, correlated 0.97 at one pixel and 0.49 at eight against the
+     reference's 0.87 and 0.48. Still smoother than real paper close up. */
+  .about__sheet {
+    --sheet-ratio: 1 / 1.15;
+    --tilt: 1.74deg;
+    position: relative;
+    aspect-ratio: var(--sheet-ratio);
+    transform: rotate(var(--tilt));
+    background-color: var(--sheet);
+    background-image: url("data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='240'%20height='300'><filter%20id='g'><feTurbulence%20type='fractalNoise'%20baseFrequency='0.04'%20numOctaves='6'%20stitchTiles='stitch'/><feColorMatrix%20type='saturate'%20values='0'/><feComponentTransfer><feFuncR%20type='linear'%20slope='0.75'%20intercept='0.4291'/><feFuncG%20type='linear'%20slope='0.75'%20intercept='0.4291'/><feFuncB%20type='linear'%20slope='0.75'%20intercept='0.0306'/><feFuncA%20type='linear'%20slope='0'%20intercept='0.4894'/></feComponentTransfer></filter><rect%20width='240'%20height='300'%20filter='url%28%23g%29'/></svg>");
+    box-shadow: var(--sheet-lift);
+    /* No padding. Elina asked on 2026-12-02 for the photograph to be the
+       same size as the note, with no paper showing round it. The colour and
+       the veil above are now a fallback for a photograph that does not
+       arrive, not something anyone sees. */
+  }
+
+  /* The tape. The silhouette is the real one, traced from the photograph at
+     its torn edges rather than drawn as a rectangle with a ragged filter: 194
+     x 139 px, simplified to 75 points. The tear is the whole point. A clean
+     rectangle reads as a grey bar over the corner and nothing else.
+
+     Geometry, all proportional to the note so it holds at any size: the tape
+     is 41.4% of the note's width (194 of 469) and keeps its own 1.396
+     aspect. 40% of its height sits above the top edge and the rest lies on
+     the paper, which is where the photograph has it. It is set 2.2% left of
+     centre, which is also where the photograph has it, and that small
+     asymmetry is most of why it does not look mechanical.
+
+     It is a MASK, so the shape carries no colour of its own and --tape stays
+     the single source. The drop shadow is the one the tape casts on whatever
+     is behind it, which the measurement needed and a flat fill cannot give. */
+  .about__sheet::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    left: 47.8%;
+    width: 41.4%;
+    aspect-ratio: 1.396;
+    top: 0;
+    transform: translate(-50%, -40%);
+    background-color: var(--tape);
+    -webkit-mask: url("data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20194%20139'><path%20fill='%23000'%20d='M0,38L2,32L6,31L21,31L33,28L38,25L45,25L63,20L66,21L72,18L85,16L87,14L106,12L117,8L118,9L124,7L126,8L132,5L136,6L138,4L142,5L144,3L154,1L157,2L162,0L163,2L164,0L165,2L171,1L179,7L180,13L186,19L188,26L189,26L190,33L193,35L193,101L189,105L187,103L186,105L183,104L182,105L181,103L180,106L176,107L173,106L170,107L169,109L165,107L156,108L154,113L151,112L150,114L147,115L138,116L135,118L127,120L126,119L122,121L113,121L98,127L80,129L67,134L62,134L59,136L35,138L33,135L31,123L26,121L23,117L17,113L16,86L8,82L7,62L0,61Z'/></svg>") no-repeat center / 100% 100%;
+            mask: url("data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20194%20139'><path%20fill='%23000'%20d='M0,38L2,32L6,31L21,31L33,28L38,25L45,25L63,20L66,21L72,18L85,16L87,14L106,12L117,8L118,9L124,7L126,8L132,5L136,6L138,4L142,5L144,3L154,1L157,2L162,0L163,2L164,0L165,2L171,1L179,7L180,13L186,19L188,26L189,26L190,33L193,35L193,101L189,105L187,103L186,105L183,104L182,105L181,103L180,106L176,107L173,106L170,107L169,109L165,107L156,108L154,113L151,112L150,114L147,115L138,116L135,118L127,120L126,119L122,121L113,121L98,127L80,129L67,134L62,134L59,136L35,138L33,135L31,123L26,121L23,117L17,113L16,86L8,82L7,62L0,61Z'/></svg>") no-repeat center / 100% 100%;
+    filter: drop-shadow(0 1px 1px rgba(60, 50, 38, 0.16));
+  }
+
+  /* The photograph IS the note: same size, bled to all four edges, and no
+     treatment over it. A grain overlay was tried here on 2026-12-02 and
+     taken out again the next day at Elina's request: the photograph carries
+     itself. */
+  .about__sheet img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
 </style>

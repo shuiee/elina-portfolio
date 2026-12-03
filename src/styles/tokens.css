@@ -206,7 +206,53 @@
      contrast stays at the full 18.4:1. */
   --mark-ink:   #008C4E;
 
+  /* ----------------------------------------------------------- taped note
+     The portrait on About is a square-ish note taped to the page. Elina asked
+     for this on 2026-12-02 and gave a photograph of a taped paper note as the
+     reference, replacing an earlier poster of pinned tiles. Every value here
+     is measured off that photograph.
+
+     --sheet is the paper, sampled from a clean area away from the tape, the
+     crease and the edges. It is PALE YELLOW, and that is worth saying out
+     loud, because the note at the top of this file says the chassis is
+     neutral by instruction and that colour belongs inside the projects and
+     never on the frame. This is the first colour on the frame. It is here
+     because the reference is a yellow note and she asked for that reference
+     to be followed; it is one value to change back if the rule should win.
+
+     --tape is the masking tape. It cannot be modelled as one translucent
+     colour: over the white backdrop the tape reads #E0DEDC, darker than its
+     ground, and over the yellow paper it reads #EAE7C1, lighter than its
+     ground, and no single colour and alpha does both (solving the pair gives
+     an alpha of 1.32, which does not exist). The difference is the shadow the
+     tape drops on the backdrop, which is carried separately. This value is
+     fitted to the paper case, where the tape actually sits, and it lands
+     within about three levels per channel of the measurement.
+
+     --sheet-lift is the shadow. The reference is a cut-out standing on pure
+     white with no shadow of its own to measure, so this is kept from the
+     poster that came before: under a tile the ground drops about 8% for
+     twelve pixels against a sheet 148 wide, which is a blur of roughly a
+     twelfth of the card's width, in the warm brown the rest of the page's
+     shading uses rather than black. Two layers, one tight enough to put the
+     note in contact with the page and one wide enough to lift it off. */
+  --sheet:      #E8E8AA;
+  --tape:       rgba(232, 230, 222, 0.55);
+  --sheet-lift: 0 1px 2px rgba(60, 50, 38, 0.10),
+                0 6px 16px rgba(60, 50, 38, 0.10);
+
   --measure:      62ch;     /* max line length for body prose */
+  /* The wider measure, for pages whose running text is the main event:
+     About and More. Set in px rather than ch because Elina marked the width
+     she wanted on the page on 2026-12-03 and asked for a round number; 760 is
+     the neat figure nearest the mark, which read as 764. At the body size
+     that is about 66 characters, inside the comfortable range.
+
+     Named for what it IS rather than where it is used. It arrived on About,
+     where the note and the gap take 264px out of the row before the text
+     starts, but More has no figure at all and uses the same number, so
+     anything in the name about sitting beside something would be wrong. */
+  --measure-wide: 760px;
 
   /* -------------------------------------------------------------- spacing
      4px base. Named by role, not by size, so changing rhythm is one edit. */

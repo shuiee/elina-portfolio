@@ -43,5 +43,19 @@ import Base from '../layouts/Base.astro';
     letter-spacing: -0.01em;
     margin-top: var(--space-4);
   }
-  .more__body { margin-top: var(--space-7); }
+  /* --measure-wide, 760px, not --measure's 62ch, which came out at 715px.
+     Elina asked on 2026-12-03 for this column to match About's body text, and
+     it does: both are 760px, about 66 characters.
+
+     What does NOT match is the right edge, and that is worth knowing rather
+     than discovering. On About the text sits beside the note, so it starts
+     264px in and ends at 1024px. Here it starts at the margin and ends at
+     760px. The two columns are the same WIDTH and the pages share a left
+     edge; their right edges are 264px apart. If a picture is ever added here
+     the way About has one, this page's text would shift right and the two
+     would line up again. */
+  .more__body {
+    margin-top: var(--space-7);
+    max-width: var(--measure-wide);
+  }
 </style>
