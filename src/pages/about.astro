@@ -131,9 +131,15 @@ import { asset } from '../lib/url.js';
     align-items: start;
   }
   /* One column on a phone, with the sheet above the text at a size that does
-     not take over the screen. 160px keeps the tape's torn edge and the grain
-     legible; much smaller and both turn to mush. */
-  .about__sheet { width: 160px; }
+     not take over the screen. 160px keeps the tape's torn edge legible; much
+     smaller and it turns to mush.
+
+     --note-w lives on the row rather than on the note because three things
+     need it: the note's width, the grid track, and the overhang correction
+     further down, which cannot be a fixed number because it depends on how
+     big the note is. */
+  .about__body { --note-w: 160px; }
+  .about__sheet { width: var(--note-w); }
 
   @media (min-width: 700px) {
     /* The measure belongs to the PROSE, not to the row. `.prose--measured`
@@ -153,7 +159,8 @@ import { asset } from '../lib/url.js';
        starts at 700px wide, where 200 + 48 + 760 would otherwise overflow,
        and below about 1008px the row simply gives the text less. */
     .about__body {
-      grid-template-columns: 200px minmax(0, max-content);
+      --note-w: 200px;
+      grid-template-columns: var(--note-w) minmax(0, max-content);
       width: max-content;
       max-width: 100%;
     }
@@ -163,7 +170,7 @@ import { asset } from '../lib/url.js';
        it. Elina asked for this on 2026-12-03. space-6 is about two lines of
        the lede, so the note starts against the third, which reads as
        placement rather than as a near-miss against the cap line. */
-    .about__sheet { width: auto; margin-top: var(--space-6); }
+    .about__sheet { margin-top: var(--space-6); }
   }
 
   /* ------------------------------------------------------ the taped note
@@ -173,7 +180,7 @@ import { asset } from '../lib/url.js';
      could not catch.
 
      SHAPE. The note in the photograph is 469 x 465, which is square. She
-     asked for it a little longer than that, so --sheet-ratio is square plus
+     asked for it a little longer than that, so --note-ratio is square plus
      fifteen percent. One value, easy to move.
 
      TILT. Both side edges of the note run 12px left over 394px down, which is
@@ -204,10 +211,30 @@ import { asset } from '../lib/url.js';
      232/232/170, correlated 0.97 at one pixel and 0.49 at eight against the
      reference's 0.87 and 0.48. Still smoother than real paper close up. */
   .about__sheet {
-    --sheet-ratio: 1 / 1.15;
+    --note-ratio: 1.15;
     --tilt: 1.74deg;
+
+    /* The tilt makes the note stick out past the column on both sides, and
+       on the left that is past the page's text margin: 3.4px of it, which
+       Elina asked to lose on 2026-12-03.
+
+       It is pure geometry, not a nudge. Rotating a w x h box by t widens its
+       bounding box to w*cos(t) + h*sin(t), so each side overhangs by half the
+       difference. Pushing the note right by exactly that puts its leftmost
+       painted point, which is the bottom-left corner, on the margin.
+
+       Written as the formula rather than as 3.45px so it stays correct: the
+       note is 200px wide here and 160px on a phone, where the same tilt
+       overhangs 2.76px instead, and changing --tilt re-solves it for free.
+
+       `left`, not `margin-left`, so this moves paint only. A margin would
+       push the note out of its own grid track. */
+    --overhang: calc((var(--note-w) * cos(var(--tilt))
+                    + var(--note-w) * var(--note-ratio) * sin(var(--tilt))
+                    - var(--note-w)) / 2);
+    left: var(--overhang);
     position: relative;
-    aspect-ratio: var(--sheet-ratio);
+    aspect-ratio: 1 / var(--note-ratio);
     transform: rotate(var(--tilt));
     background-color: var(--sheet);
     background-image: url("data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='240'%20height='300'><filter%20id='g'><feTurbulence%20type='fractalNoise'%20baseFrequency='0.04'%20numOctaves='6'%20stitchTiles='stitch'/><feColorMatrix%20type='saturate'%20values='0'/><feComponentTransfer><feFuncR%20type='linear'%20slope='0.75'%20intercept='0.4291'/><feFuncG%20type='linear'%20slope='0.75'%20intercept='0.4291'/><feFuncB%20type='linear'%20slope='0.75'%20intercept='0.0306'/><feFuncA%20type='linear'%20slope='0'%20intercept='0.4894'/></feComponentTransfer></filter><rect%20width='240'%20height='300'%20filter='url%28%23g%29'/></svg>");
