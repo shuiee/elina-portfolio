@@ -1,0 +1,246 @@
+---
+number: "01"
+order: 1
+title: Oops!
+shortTitle: Oops!
+accent: oops
+dates: September – December 2026
+projectType: Academic, group
+venue: MIT Media Lab, Tangible Interfaces
+role: Product designer and design engineer
+about: A tangible interface where a robotic arm selectively erases parts of a person's drawing on a shared magnetic board, leaving the gap for them to reinterpret.
+thumb: /images/thumb-oops.jpg
+thumbFit: bleed
+thumbAlt: >-
+  The Oops! rig against a black ground: an arm reaches in from the left with a
+  yellow pen towards an upright magnetic drawing board, while a white robotic
+  arm with an orange magnet head reaches the back of the same board from the
+  right.
+concepts:
+  - Human-AI co-creativity
+  - Subtraction without replacement
+  - Design fixation
+  - Tangible interaction
+skills:
+  - Physical prototyping
+  - Robotics
+  - Computer vision
+  - Python
+  - Hardware integration
+  - Calibration
+tools:
+  - Figma and Figma Slides
+  - Google Docs
+  - LeRobot SO-101 robotic arm
+  - Camera
+  - Magnetic drawing board
+  - Python
+  - Computer vision and multimodal AI pipeline
+  - GitHub
+question: Could taking something away bring creativity back to ideation?
+sections:
+  - { id: solution, label: Solution }
+  - { id: decisions, label: Decisions }
+  - { id: process, label: Process }
+  - { id: impact, label: Impact }
+  - { id: reflection, label: Reflection }
+---
+
+{/* Sources, in order of authority:
+    1. The final presentation, Figma file "Tangible - Project 1 (Copy)", page
+       "FINAL slides", section "FINAL slides v2 · restored from Google edit"
+       (24 slides). The question, problem, hypothesis, interaction, design
+       rationale, scenarios, course themes and what-we-learned all come from it.
+    2. The build challenges come from slide "15 · Technical implementation" on
+       the same page (the v2 technical slides were still placeholders).
+    3. The figures and the withheld-rationale detail come from the team's paper
+       draft in Desktop/Harvard MDE/fall 2026/tangible interfaces/CHI paper
+       draft/. Elina asked on 2026-12-15 that the paper itself is never named,
+       cited or linked on the page. Do not add it back. The one mention of
+       "CHI 2027" in the reflection is Elina's own wording (2026-12-19): it
+       says where the project is going, not what the paper says. Keep it.
+    Elina asked on 2026-12-19 for the collaborators line to be removed; the
+    team is not named on this page on purpose.
+    The project video (p2/OOPS.mp4) is not on the page yet: this machine has no
+    ffmpeg to cut the webm, mp4 and poster that Clip.astro needs. */}
+
+<Section id="question">
+
+<Lede text={frontmatter.question} />
+
+<div class="prose">
+
+When we rely on AI to brainstorm, we tend to stay inside the boundaries of where we
+started. The first answers become a menu to choose from, and because the model tends to
+agree with whatever we suggest, it rarely pushes us past our own initial prompt. For a
+group of designers, a fast answer can quietly become the edge of the group's thinking.
+
+Oops! turns the AI around. A designer, or a group of designers, sketches a concept on a
+magnetic drawing board, and a robotic arm behind the board erases one part of it.
+Nothing is put in its place. Our hypothesis was that selectively erasing part of a
+sketch can prompt whoever is drawing it to reinterpret it and explore new directions,
+because erasing is a part of creating.
+
+</div>
+
+<Figure
+  src="/images/oops/rig.jpg"
+  ratio="auto"
+  w={1024}
+  h={576}
+  alt="The rig from the side: a person draws on the front of an upright magnetic board, and a robotic arm with a magnet head works on the back of the same board."
+/>
+
+</Section>
+
+<Section id="solution" label="Solution">
+
+<div class="prose">
+
+The interaction runs as a loop in three moves. People sketch, the robot erases one part
+of the sketch, and people decide what to do with the space it leaves behind: restore the
+line, redraw it differently, or leave the gap. Every iteration is saved, so the group
+can look back over how its thinking moved.
+
+Behind the board, each round is a draw, see, decide and erase cycle. A camera captures
+the board and compares it with a photo of the blank board to find the drawing, the
+drawing is split into numbered parts, a multimodal model picks one, and the arm moves a
+magnet behind that part to erase it.
+
+</div>
+
+<Figure
+  src="/images/oops/cycle.png"
+  ratio="auto"
+  w={2240}
+  h={522}
+  alt="The cycle in four panels: physical input, where a person draws with a magnetic pen on the front of the board and the robot erases with a magnet from behind; computational analysis, which captures and rectifies the board, segments the drawing into numbered pieces and has the AI choose one with a rationale; robotic actuation, which maps the target to a calibrated grid and erases it with the SO-101 arm and magnet; and human response, where the person reinterprets the drawing and carries on. A dashed line returns from the end to the start, labelled updated sketch, iterative human-AI interaction."
+/>
+
+<div class="prose">
+
+The board can be shared in three ways: one designer taking turns with the robot, two
+designers drawing together and deciding how to respond after each erasure, or one
+designer who keeps drawing while the robot erases somewhere else. In the sequence below,
+two people draw a fruit and a bird, the arm removes part of the bird, and the drawing
+they finish with is not the one either of them started.
+
+</div>
+
+<Figure
+  src="/images/oops/sequence.jpg"
+  ratio="auto"
+  w={2000}
+  h={769}
+  alt="Four photographs of the board with a schematic sketch under each: human co-creation, a fruit and a bird; selective erasure, part of the bird removed; human response, the drawing changed around the gap; and the resulting composition, with a sun added beside a reworked bird."
+/>
+
+</Section>
+
+<Section id="decisions" label="Decisions">
+
+<div class="prose">
+
+**A toy, not a blank screen.** We chose a magnetic drawing board on purpose, a toy some
+of us had as children, so that the friction of losing part of a drawing feels like a
+game. Nobody needs instructions and nothing feels precious. Unlike a blank Figma board or
+an iPad, it is low-fidelity and shared, so a whole group can stand around one surface and
+draw at once. It also explains the rig: the board is a grid of cells filled with magnetic
+particles, a magnet on the front pulls them up to draw a line, and a magnet on the back
+pulls them down to erase it, which is why the arm works from behind.
+
+**Erasure as a game.** The AI plays a Gremlin, a mischievous character that sneaks a
+part of your drawing away. With the 8-bit look and the name OOPS!, it makes a lost line
+feel like a playful mistake rather than a failure.
+
+**Traces left behind.** Erasing from behind is never perfect, so faint ghost lines stay
+on the front, much as the earlier text still shows through a scraped and rewritten
+medieval palimpsest. The board keeps a record of what the AI took away.
+
+**The AI chooses what, local software decides how.** The model only ever picks from parts
+the computer vision has already found and numbered, so it cannot ask for something the
+arm cannot do. Everything physical, from the erasing path to the arm's joint angles, is
+worked out locally from a calibrated grid. The model's reason for its choice is recorded
+but never shown, because telling people why a part was removed would tell them what the
+gap is supposed to mean.
+
+</div>
+
+<Figure
+  src="/images/oops/pipeline.jpg"
+  ratio="auto"
+  w={1263}
+  h={353}
+  alt="The erasure pipeline in four frames: the rear camera's mirrored view of the board; the rectified board with numbered candidate elements; Gemini's selection, with the chosen strokes highlighted in yellow; and the board after erasure, with the selected scribble gone and the rest of the drawing intact."
+/>
+
+</Section>
+
+<Section id="process" label="Process">
+
+<div class="prose">
+
+Getting a robot arm to erase accurately through a board it cannot see the front of took
+most of the build, and four problems shaped the final rig.
+
+**A sagging arm.** Under its own weight, the arm's tip landed about an inch low, so we
+added gravity correction and fine-tuned each calibration point with the motors powered.
+
+**Seeing through the board.** From behind, drawings look faint while erased paths show up
+dark, so the camera compares every capture against a photo of the blank board instead
+of reading the image directly.
+
+**Weak erasing.** A magnetic pen on the arm only cleared a thin line, so we designed a
+3D printed holder for two stacked N52 magnets.
+
+**A loose gripper cable.** The arm now runs on five motors with the eraser fixed in
+place.
+
+</div>
+
+</Section>
+
+<Section id="impact" label="Impact">
+
+<div class="prose">
+
+The prototype has not been through user testing yet, so what we can report is what
+building and demonstrating it showed us.
+
+**A shared sketch makes negotiating with AI visible.** You can see how people respond to
+the robot through what they draw next: they restore a line, rework it, or leave the gap.
+
+**Erasing creates a pause before the next move.** While the robot erases, people have a
+moment to look at the sketch and decide what to do, and then try that move directly on
+the board.
+
+The project also sat across four themes of the course. The AI's choice changes the board
+itself, moving real particles rather than pixels, which is the radical atoms idea. There
+is no screen, so you only notice the AI's turn when your lines start to disappear, which
+makes it an ambient interface. The ghost lines left behind give it a trace of
+teleabsence, and the AI analyses the evolving drawing to decide what to remove.
+
+The next step is user testing: how people respond to erasure, and how the pause shapes
+what they draw next.
+
+</div>
+
+</Section>
+
+<Section id="reflection" label="Reflection">
+
+<div class="prose">
+
+I personally believe in our hypothesis. AI is very good at feeding us information, often
+excessively so. While brainstorming, it feels counterintuitive that taking things away
+would make us more creative, but it pulls us out of our comfort zone and makes us embrace
+a different way of thinking.
+
+That said, the prototype is at an early stage, and we're still deciding how the arm should
+choose what to erase. For now, the idea is carried by the concept rather than by evidence.
+Our team is taking it to CHI 2027, so our next steps are a lot more user testing with
+groups of designers and a stronger proof of concept.
+
+</div>
+
+</Section>

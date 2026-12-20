@@ -14,6 +14,10 @@ const d = entry.data;
       <header class="cs__head">
         <p class="figure-num cs__number">{d.number}</p>
         <h1 class="cs__title">{d.title}</h1>
+        {/* Where the project was done, the same line the /work/ tile carries,
+            so a reader who arrives from a link knows which class it was for.
+            Outside the h1: it is context, not part of the project's name. */}
+        <p class="cs__venue">{d.venue ?? 'TODO(elina): where this project was done'}</p>
         {d.takeaway && <p class="cs__takeaway">{d.takeaway}</p>}
 
         {/* Four columns, each a heading over a stacked list: Role, Timeline,
@@ -105,10 +109,22 @@ const d = entry.data;
   .cs__number { font-size: var(--size-6); color: var(--accent-ink); line-height: 1; }
   .cs__title {
     font-size: var(--size-8);
-    margin: var(--space-3) 0 var(--space-5);
+    margin: var(--space-3) 0 0;
     max-width: 18ch;
   }
   @media (min-width: 800px) { .cs__title { font-size: var(--size-9); } }
+  /* The sub-heading under the title. space-2 above, so it reads as attached
+     to the title, and the space-5 the title used to carry below, so nothing
+     under it moves. Quiet ink at reading size: it is a label, and it must
+     not compete with the takeaway, which is --ink with an accent rule. */
+  .cs__venue {
+    margin: var(--space-2) 0 var(--space-5);
+    font-size: var(--size-4);
+    line-height: var(--leading-head);
+    color: var(--ink-quiet);
+    text-wrap: pretty;
+  }
+  @media (min-width: 800px) { .cs__venue { font-size: var(--size-5); } }
   /* --ink, not --accent-ink: this is body-weight prose at reading size, so it
      takes the 16.1:1 ground colour rather than an accent. The accent does the
      work on the rule above it instead. */

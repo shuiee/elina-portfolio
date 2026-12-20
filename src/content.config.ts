@@ -11,9 +11,15 @@ const work = defineCollection({
     number: z.string(),            // '01' — drives the rail and the listing
     title: z.string(),
     shortTitle: z.string(),        // used in nav and the rail where space is tight
-    accent: z.enum(['signage', 'saveeat', 'patchwork', 'steel', 'arena', 'tooth']),
+    accent: z.enum(['oops', 'vesper', 'signage', 'saveeat', 'patchwork', 'steel', 'arena', 'tooth']),
     dates: z.string(),             // exactly as on the source deck
     projectType: z.string(),
+    // Where the project was done, shown on /work/ as the quiet line under the
+    // description: "MIT Media Lab, MAS.834 Tangible Interfaces". Since
+    // 2026-12-19 it replaces both projectType and dates on the wall.
+    // Optional only so the build passes while Elina fills them in; a project
+    // without one shows a visible TODO on the wall.
+    venue: z.string().optional(),
     role: z.string(),
     // What the project IS, in one or two plain sentences. This is the first
     // thing a reader meets on /work/, so it should describe the thing rather

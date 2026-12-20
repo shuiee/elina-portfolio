@@ -41,16 +41,31 @@ export default defineConfig({
        sent with that URL on it, still lands in the right place. */
     '/cv/': BASE + 'more/',
 
-    // patchwork: 03 -> 04 -> 05
-    '/work/03-patchwork/':      BASE + 'work/05-patchwork/',
-    '/work/04-patchwork/':      BASE + 'work/05-patchwork/',
-    // steel concrete: 04 -> 05 -> 03
-    '/work/04-steel-concrete/': BASE + 'work/03-steel-concrete/',
-    '/work/05-steel-concrete/': BASE + 'work/03-steel-concrete/',
-    // the tooth: 03 -> 04
-    '/work/03-tooth/':          BASE + 'work/04-tooth/',
-    // the arena: 05 -> 06
-    '/work/05-arena/':          BASE + 'work/06-arena/',
+    /* On 2026-12-20 Oops! went in at the top as 01, which pushed every other
+       project down by one. Each line below points at the project's current
+       address. A key may never be the address of a live page:
+       /work/04-steel-concrete/ is now the real page, so it is not a key.
+       VESPER is parked in .parked/02-vesper.mdx until it is ready; when it
+       goes in as 02, everything from transport down moves again and these
+       lines need updating with it. */
+
+    // transport signage: 01 -> 02
+    '/work/01-signage/':        BASE + 'work/02-signage/',
+    // saveeat: 02 -> 03
+    '/work/02-saveeat/':        BASE + 'work/03-saveeat/',
+    // steel concrete: 04 -> 05 -> 03 -> 04
+    '/work/03-steel-concrete/': BASE + 'work/04-steel-concrete/',
+    '/work/05-steel-concrete/': BASE + 'work/04-steel-concrete/',
+    // the tooth: 03 -> 04 -> 05
+    '/work/03-tooth/':          BASE + 'work/05-tooth/',
+    '/work/04-tooth/':          BASE + 'work/05-tooth/',
+    // patchwork: 03 -> 04 -> 05 -> 06
+    '/work/03-patchwork/':      BASE + 'work/06-patchwork/',
+    '/work/04-patchwork/':      BASE + 'work/06-patchwork/',
+    '/work/05-patchwork/':      BASE + 'work/06-patchwork/',
+    // the arena: 05 -> 06 -> 07
+    '/work/05-arena/':          BASE + 'work/07-arena/',
+    '/work/06-arena/':          BASE + 'work/07-arena/',
   },
   build: { format: 'directory' },
 });

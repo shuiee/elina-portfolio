@@ -59,7 +59,9 @@ const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.
           </h2>
 
           <p class="wk__about">{p.data.about}</p>
-          <p class="wk__meta">{p.data.projectType} · {p.data.dates}</p>
+          {/* Where the project was done. Dates were taken off the wall on
+              2026-12-19 at Elina's request; they stay on each project page. */}
+          <p class="wk__meta">{p.data.venue ?? 'TODO(elina): where this project was done'}</p>
         </li>
       ))}
     </ol>
