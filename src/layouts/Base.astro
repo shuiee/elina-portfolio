@@ -83,6 +83,13 @@ const graphJson = JSON.stringify(graph).replace(/</g, '\\u003c');
          The FILES are in public/fonts/. The family stacks are --font-* tokens. -->
     <style is:inline set:html={`
       @font-face {
+        font-family: "EJL Name Latin";
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url("${asset('/fonts/EJLNameLatin-subset.woff2')}") format("woff2");
+      }
+      @font-face {
         font-family: "Beth Ellen";
         font-style: normal;
         font-weight: 400;

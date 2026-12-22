@@ -129,6 +129,37 @@
      a sentence in a hand is a reading tax. Nothing else takes it. */
   --font-hand:   "Beth Ellen", cursive;
 
+  /* Her Korean name, 이정수, which takes turns with "elina j. lee" on the
+     landing page, is her own handwriting (drawn 2026-12-22), traced into a
+     vector outline in src/assets/name-ko.svg, so it is sharp at any size and
+     drawn in --ink like the rest of the page. The original drawing is kept
+     in .parked/ in case it ever needs tracing again.
+
+     --name-ko-height is the height of the drawing as a share of the name's
+     font size, so it scales with the English name at every window size. */
+  --name-ko-height: 0.95em;
+
+  /* The second turn of the landing name: "elina j. lee" in Ovo, a serif by
+     Nicole Fally (SIL OFL). Only the letters of her name are shipped, so the
+     file is renamed "EJL Name Latin", as the licence asks of a modified copy
+     of a Reserved Font Name; see public/fonts/EJLNameLatin-LICENSE.txt. */
+  --font-name-serif: "EJL Name Latin", Georgia, serif;
+  /* Scaled so its x-height matches Beth Ellen's (measured as canvas ink: 44px
+     against 49px at a 99px name, so 1.1). A serif and a hand at the same
+     font size do not look the same size; at matched x-height they do. */
+  --name-serif-scale: 1.1;
+
+  /* How far the serif and the Korean drawing are lowered so that the bottoms
+     of all three names sit on one line, the line where the hand's letters
+     end. Measured as the lowest row of real ink in each, at 375, 1024 and
+     1440px wide: the hand ends about 0.2em below Ovo (0.225em overshot by 1 to 2.5px) and 0.13 to 0.15em
+     below the drawing, at every size, so an em offset holds everywhere. */
+  --name-serif-drop: 0.2em;
+  /* The drawing then went a further 0.07em lower on 2026-12-22, at her
+     request: with the ink bottoms level it still read as sitting high, since
+     the Korean has no long letters to anchor it the way the l and the j do. */
+  --name-ko-drop:    0.21em;
+
   /* 1.20 modular scale, rounded to whole px. Nothing below --size-1 is used
      for text anywhere on the site. */
   --size-1:  13px;  /* eyebrow labels, letterspaced. Not for sentences. */
@@ -339,6 +370,11 @@
   --motion-fast:  120ms;
   --motion-base:  240ms;
   --motion-ease:  cubic-bezier(0.2, 0, 0.2, 1);
+  /* One full cycle of the landing name: the hand, the serif, then her
+     Korean handwriting, each held for a third. A hard cut, not a fade, after
+     alice-choi.com, which holds each version for 1s; that read as flicker
+     here, so 2s each. */
+  --name-swap:    6s;
 
   /* -------------------------------------------------------------- focus */
   --hit-min:      44px;   /* minimum touch target on a coarse pointer. Hover

@@ -6,14 +6,27 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { href, asset } from '../lib/url.js';
+/* Elina's handwritten 이정수, traced to a vector. Inlined rather than linked
+   so it takes the page's ink colour (fill="currentColor") and needs no extra
+   download. role="img" with the name as its label keeps it readable to a
+   screen reader, in Korean (the wrapper carries lang="ko"). */
+import nameKoRaw from '../assets/name-ko.svg?raw';
+const nameKo = nameKoRaw.replace('<svg ', '<svg role="img" aria-label="이정수" focusable="false" fill="currentColor" ');
 
 const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
 ---
 <Base description="I’m an engineer that likes finding structure in creativity, and creativity in structure.">
   <div class="page landing">
 
+    {/* The three names take turns in the same spot (see .landing__ko below).
+        Screen readers hear "Elina J. Lee 이정수" whichever is showing: they
+        are hidden with opacity, never with visibility or display, which would
+        drop them from the reading. The serif "elina j. lee" is aria-hidden
+        because it repeats the English name. */}
     <h1 class="landing__name">
       <span class="landing__full">Elina J. Lee</span>
+      <span class="landing__serif" aria-hidden="true">Elina J. Lee</span>
+      <span class="landing__ko" lang="ko" set:html={nameKo} />
     </h1>
 
     <p class="landing__claim">
@@ -66,6 +79,9 @@ const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.
        deep, so the gap has to scale with it: with a fixed --space-5 the glyphs
        cleared the claim by 7px at a 86px name and overlapped it by 7px at a
        140px one. max() keeps the design's own spacing as the floor.
+       (On 2026-12-22 the name briefly lost its "j." and this came down to
+       0.35em; the "j." came back the same day, and so did 0.6em. Do not
+       tighten it while the j is there: it is the j that needs the room.)
 
        0.6em paired with a 0.9 line-height below, rather than 0.4em paired with
        1.35. The two combinations clear the claim by about the same margin, but
@@ -102,12 +118,71 @@ const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.
        over. Lowering that floor is the only lever that changes it, and the
        floor exists to stop the labels landing on the drawing. */
     font-size: clamp(var(--size-8), min(13vw, 11vh), var(--size-11));
-    display: flex;
-    flex-wrap: nowrap;
+    /* A one-cell grid: both names sit in the same cell, centred and on the
+       same baseline, so the cut between them never moves anything else on
+       the page. The cell is as wide as the longer name, which is the English
+       one. */
+    display: grid;
+    justify-items: center;
     align-items: baseline;
-    justify-content: center;
-    gap: 0.04em;
   }
+  .landing__full,
+  .landing__serif,
+  .landing__ko { grid-area: 1 / 1; white-space: nowrap; }
+
+  .landing__serif {
+    font-family: var(--font-name-serif);
+    font-weight: 400;   /* Ovo has one weight; see .landing__full */
+    font-size: calc(var(--name-serif-scale) * 1em);
+    /* The heading's 0.9 line, undone for the larger size, so this name's line
+       box is exactly as tall as the hand's and the cut moves nothing. */
+    line-height: calc(0.9em / var(--name-serif-scale));
+    /* Centred, not on the shared baseline: Ovo's baseline sits higher in its
+       box than Beth Ellen's, and lining them up pushed the page down 18px.
+       The two are never on screen together, so nothing needs the baselines
+       to agree; it only needs the boxes to. */
+    align-self: center;
+    /* Lowered so its letters end on the same line as the hand's (see the
+       token). A translate, so the page around it does not move. */
+    translate: 0 var(--name-serif-drop);
+    letter-spacing: 0;
+    opacity: 0;
+  }
+
+  .landing__ko {
+    display: flex;      /* no inline line box under the drawing */
+    /* Centred on the English name's line rather than sat on its baseline: a
+       drawing has no baseline of its own, and when the browser invented one
+       the drawing hung 6px below the name and pushed the page down. The
+       drawing is a little taller than the 0.9 line, so the negative margins
+       let it overhang top and bottom equally, as the tall letters of "elina
+       j. lee" already do, instead of growing the line. Measured: the claim
+       below sits where it did before the Korean name existed. */
+    align-self: center;
+    margin-block: -0.04em;
+    /* Lowered to end where the hand's letters end; a translate, so it moves
+       the ink without moving anything around it. */
+    translate: 0 var(--name-ko-drop);
+    opacity: 0;
+  }
+  .landing__ko :global(svg) {
+    height: var(--name-ko-height);
+    width: auto;
+  }
+
+  /* The swap. Only when motion is welcome: under reduced motion the site
+     shortens every animation to an instant (base.css), which would freeze
+     the name on whichever frame came last. Here it simply never starts, and
+     the page shows "elina j. lee" in the hand. */
+  @media (prefers-reduced-motion: no-preference) {
+    .landing__full  { animation: name-first  var(--name-swap) linear infinite; }
+    .landing__serif { animation: name-second var(--name-swap) linear infinite; }
+    .landing__ko    { animation: name-third  var(--name-swap) linear infinite; }
+  }
+  /* Keyframes a hair apart make a cut rather than a fade. */
+  @keyframes name-first  { 0%, 33.32% { opacity: 1; } 33.33%, 100% { opacity: 0; } }
+  @keyframes name-second { 0%, 33.32% { opacity: 0; } 33.33%, 66.65% { opacity: 1; } 66.66%, 100% { opacity: 0; } }
+  @keyframes name-third  { 0%, 66.65% { opacity: 0; } 66.66%, 100% { opacity: 1; } }
 
   /* The name is written, like the page titles. It used to be set in the body
      face on the principle that the hand belonged on the titles and the
