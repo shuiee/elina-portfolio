@@ -147,6 +147,23 @@ summary:active,
   [role="button"] {
     min-height: var(--hit-min);
   }
+
+  /* Small links that are not inside a sentence (nav, footer, rail, the
+     landing labels, slide dots) get an invisible tap area at least --hit-min
+     each way, centred on the link. Nothing on screen moves; only the area a
+     finger can land on grows. Added 2026-12-21: the nav links were 25px tall
+     and the footer links 23px on a phone. Links inside prose are left alone,
+     where growing them would cover the words around them. */
+  .hit { position: relative; }
+  .hit::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, var(--hit-min));
+    height: max(100%, var(--hit-min));
+    transform: translate(-50%, -50%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

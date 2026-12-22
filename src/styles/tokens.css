@@ -320,6 +320,12 @@
     drop-shadow(0 1px 2px rgba(17, 17, 17, 0.10))
     drop-shadow(0 6px 16px rgba(17, 17, 17, 0.14));
 
+  /* The shadow the strip of tape on the About photograph casts on the note
+     behind it. Warm brown rather than ink, because it falls on paper, and
+     measured from the reference rather than chosen. Moved here from
+     about.astro on 2026-12-21 so the token check passes. */
+  --shadow-tape: drop-shadow(0 1px 1px rgba(60, 50, 38, 0.16));
+
   /* ------------------------------------------------------------ borders */
   --border-hair:  1px;
   --border-mark:  2px;   /* the criterion block's top rule */

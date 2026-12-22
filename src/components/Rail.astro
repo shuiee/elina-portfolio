@@ -13,14 +13,14 @@ import Arrow from './Arrow.astro';
 const { number, projects = [] } = Astro.props;
 ---
 <nav class="rail" aria-label="Where you are">
-  <a class="rail__back" href={href('/work/')}>
+  <a class="rail__back hit" href={href('/work/')}>
     <Arrow dir="left" /> All work
   </a>
 
   <ol class="rail__projects" aria-label="All projects">
     {projects.map((p) => (
       <li>
-        <a href={href(`/work/${p.id}/`)} aria-current={p.number === number ? 'page' : undefined}>
+        <a class="hit" href={href(`/work/${p.id}/`)} aria-current={p.number === number ? 'page' : undefined}>
           <span class="figure-num rail__num" aria-hidden="true">{p.number}</span>
           <span class="rail__word">{p.shortTitle}</span>
         </a>

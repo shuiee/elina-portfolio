@@ -8,7 +8,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "check:tokens": "node scripts/check-tokens.mjs"
+    "check:tokens": "node scripts/check-tokens.mjs",
+    "test:smoke": "node scripts/smoke.mjs",
+    "test": "npm run check:tokens && npm run build && npm run test:smoke"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.2.6",

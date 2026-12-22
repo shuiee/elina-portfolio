@@ -10,13 +10,13 @@ import Arrow from './Arrow.astro';
   <div class="stop__head">
     <span class="figure-num stop__label">{label}</span>
     <h3 class="stop__title">
-      {href ? <a href={href}>{title}</a> : title}
+      {href ? <a class="hit" href={href}>{title}</a> : title}
     </h3>
   </div>
   <div class="stop__body"><slot /></div>
   {href && (
     <p class="stop__more">
-      <a href={href}>Read in detail <Arrow dir="down" /></a>
+      <a class="hit" href={href}>Read in detail <Arrow dir="down" /></a>
     </p>
   )}
 </li>

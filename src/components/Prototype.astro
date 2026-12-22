@@ -47,7 +47,7 @@ const ar = `${width} / ${viewport}`;
       <ol class="proto__dots" data-dots>
         {items.map(([, alt], i) => (
           <li>
-            <button type="button" data-dot={i} aria-label={`Show screen ${i + 1}: ${alt}`}>
+            <button class="hit" type="button" data-dot={i} aria-label={`Show screen ${i + 1}: ${alt}`}>
               <span></span>
             </button>
           </li>

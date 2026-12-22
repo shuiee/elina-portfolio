@@ -5,14 +5,45 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { asset } from '../lib/url.js';
 
-const { title, description, accent } = Astro.props;
-const fullTitle = title ? `${title} — Elina J. Lee` : 'Elina J. Lee';
+const { title, description, accent, image, schema, noindex = false } = Astro.props;
+/* A bar, not a dash: the title shows in browser tabs and search results, and
+   no reader-visible text on this site uses an em dash. */
+const fullTitle = title ? `${title} | Elina J. Lee` : 'Elina J. Lee';
 
 /* Absolute URLs for the tags that require them. Astro.site comes from
    astro.config.mjs, so these follow the deploy target without a second
    place to keep in sync. */
 const desc = description ?? 'Engineer. Finding structure in creativity, and creativity in structure.';
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+
+/* The link-preview picture. A project page passes its own (public/images/og/,
+   1200x630, made from its Work tile so a cut-out never lands on black);
+   everything else uses the site card. */
+const ogImage = new URL(asset(image ?? '/images/og-card.png'), Astro.site).href;
+
+/* Structured data: plain facts in a form search engines and AI assistants
+   read without guessing. Every page says who the site belongs to; a project
+   page adds its own entry through the `schema` prop. Only facts already on
+   the site go in here, never a claim that is not on a page. */
+const home = new URL(asset('/'), Astro.site).href;
+const person = {
+  '@type': 'Person',
+  '@id': home + '#elina',
+  name: 'Elina J. Lee',
+  url: home,
+  jobTitle: 'Engineer',
+  sameAs: ['https://linkedin.com/in/ejl25', 'https://github.com/shuiee'],
+};
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    person,
+    { '@type': 'WebSite', '@id': home + '#site', name: 'Elina J. Lee', url: home, author: { '@id': person['@id'] } },
+    ...(schema ? [schema] : []),
+  ],
+};
+/* Escape "<" so nothing inside a description can close the script tag. */
+const graphJson = JSON.stringify(graph).replace(/</g, '\\u003c');
 ---
 <!doctype html>
 <html lang="en">
@@ -21,7 +52,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={desc} />
-    <link rel="canonical" href={canonical} />
+    {/* An error page has no address of its own to claim, and should never
+        appear in search results. */}
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" href={asset('/favicon.svg')} type="image/svg+xml" />
 
     <!-- Link previews. Without these a pasted link renders as bare text in
@@ -35,12 +68,15 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta property="og:site_name" content="Elina J. Lee" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={desc} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL(asset('/images/og-card.png'), Astro.site).href} />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={desc} />
-    <meta name="twitter:image" content={new URL(asset('/images/og-card.png'), Astro.site).href} />
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="apple-touch-icon" href={asset('/apple-touch-icon.png')} />
+    <link rel="sitemap" type="application/xml" href={asset('/sitemap.xml')} />
+    <script is:inline type="application/ld+json" set:html={graphJson} />
 
     <!-- Font declarations live here, not in tokens.css: @font-face src cannot
          read a CSS variable, and this site may be served from a sub-path.

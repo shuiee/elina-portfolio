@@ -36,7 +36,7 @@ const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.
         <ol>
           {work.map((p) => (
             <li class="orbit">
-              <a href={href(`/work/${p.id}/`)} draggable="false">
+              <a class="hit" href={href(`/work/${p.id}/`)} draggable="false">
                 <span class="figure-num orbit__num">{p.data.number}</span>
                 <span class="orbit__title">{p.data.shortTitle}</span>
               </a>
@@ -269,17 +269,18 @@ const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.
     const MIN_WIDTH = 760;   // below this the circle is not worth attempting
     const THRESHOLD = 4;     // px of travel before a press counts as a drag
 
+    function stack() {
+      stage.classList.remove('is-orbiting');
+      stage.style.removeProperty('--stage-h');
+      items.forEach((el) => {
+        el.style.left = '';
+        el.style.top = '';
+        delete el.dataset.moved;
+      });
+    }
+
     function layout() {
-      if (window.innerWidth < MIN_WIDTH) {
-        stage.classList.remove('is-orbiting');
-        stage.style.removeProperty('--stage-h');
-        items.forEach((el) => {
-          el.style.left = '';
-          el.style.top = '';
-          delete el.dataset.moved;
-        });
-        return;
-      }
+      if (window.innerWidth < MIN_WIDTH) return stack();
 
       stage.classList.add('is-orbiting');
 
@@ -375,6 +376,7 @@ const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.
         if (clears) hi = mid; else lo = mid;
       }
       const rx = hi;
+
       placements.forEach((p) => { p.x = rx * p.dx; p.y = ry * p.dy; });
 
       // The stage has to be tall enough for whatever that produced.
@@ -408,6 +410,16 @@ const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.
          page scrolls instead. */
       const k = Math.max(0.80, Math.min(1, room / h));
       if (k < 1) h = Math.round(h * k);
+
+      /* The ring has to fit across the stage, not just past MIN_WIDTH. At
+         768px (a tablet held upright) the side labels ran 127px off the
+         right edge and the whole page scrolled sideways. If the widest
+         label, after scaling, would reach the edge of the window, use the stacked list
+         instead, the same as on a phone. Measured 2026-12-21. */
+      const reachX = Math.max(...placements.map((p) => Math.abs(p.x * k) + p.hw));
+      const sr = stage.getBoundingClientRect();
+      const half = Math.min(sr.left + sr.width / 2, document.documentElement.clientWidth - (sr.left + sr.width / 2));
+      if (reachX > half - 16) return stack();   // 16: keep a finger's width of page past the last letter
       stage.style.setProperty('--stage-h', h + 'px');
 
       const cx = stage.clientWidth / 2;

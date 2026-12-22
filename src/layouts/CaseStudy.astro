@@ -3,10 +3,31 @@ import Base from './Base.astro';
 import Rail from '../components/Rail.astro';
 import { href } from '../lib/url.js';
 
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { asset } from '../lib/url.js';
+
 const { entry, projects, prev, next } = Astro.props;
 const d = entry.data;
+
+/* Link-preview picture: public/images/og/<accent>.jpg, named by accent rather
+   than by slug so renumbering a project never orphans it. A project without
+   one falls back to the site card. */
+const og = `/images/og/${d.accent}.jpg`;
+const image = existsSync(join(process.cwd(), 'public', og)) ? og : undefined;
+
+/* This project's entry in the page's structured data (see Base.astro). */
+const schema = {
+  '@type': 'CreativeWork',
+  name: d.title,
+  description: d.about,
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  ...(d.thumb && { image: new URL(asset(image ?? d.thumb), Astro.site).href }),
+  ...(d.concepts?.length && { keywords: d.concepts.join(', ') }),
+  creator: { '@id': new URL(asset('/'), Astro.site).href + '#elina' },
+};
 ---
-<Base title={d.title} description={d.about} accent={d.accent}>
+<Base title={d.title} description={d.about} accent={d.accent} image={image} schema={schema}>
   <div class="page cs">
     <Rail sections={d.sections} number={d.number} projects={projects} />
 

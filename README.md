@@ -1,28 +1,31 @@
-# Elina J. Lee — portfolio
+# Elina J. Lee: portfolio
 
 **Live: https://shuiee.github.io/elina-portfolio/**
 
+An Astro 5 site with hand-written CSS. No Tailwind, no database, no server: every
+page is built ahead of time into plain HTML and served by GitHub Pages.
+
+Before changing any styling, read `STYLEGUIDE.md`. `CLAUDE.md` holds the hard rules.
+
+---
+
 ## Run it
 
-You need [Node.js](https://nodejs.org) 20 or newer. Check with `node -v`.
+You need [Node.js](https://nodejs.org) 20 or newer (`node -v` to check).
 
 ```bash
 npm install
+npm run dev        # local site at http://localhost:4321/elina-portfolio/
+npm test           # every check the deploy runs (see "What stops a bad deploy")
 ```
+
+On this Mac `npx` hangs forever. If a command sits doing nothing, call the Astro
+binary directly instead:
 
 ```bash
-npm run dev
+ASTRO_TELEMETRY_DISABLED=1 node ./node_modules/astro/astro.js dev --port 4321
+ASTRO_TELEMETRY_DISABLED=1 node ./node_modules/astro/astro.js build
 ```
-
-That prints a local address (usually `http://localhost:4321/elina-portfolio/`). Leave it
-running; it reloads as you save. `Ctrl-C` stops it.
-
-```bash
-npm run build
-```
-
-Builds the finished site into `dist/`. You do not need to run this yourself to deploy —
-GitHub does it for you — but it is the fastest way to check nothing is broken.
 
 ---
 
@@ -30,220 +33,162 @@ GitHub does it for you — but it is the fastest way to check nothing is broken.
 
 ```
 src/
-  content/work/          THE CASE STUDIES — edit these
-    01-signage.mdx
-    02-patchwork.mdx
-    03-steel-concrete.mdx
-    04-arena.mdx
-  content.config.ts      the list of fields a case study must have
+  content/work/          ONE FILE PER PROJECT. Edit these.
+    01-oops.mdx  02-signage.mdx  03-saveeat.mdx  04-steel-concrete.mdx
+    05-tooth.mdx  06-patchwork.mdx  07-arena.mdx
+  content.config.ts      the fields a project file must (and may) have
   pages/
-    index.astro          THE LANDING PAGE — name, thesis, one link. No project list.
-    work/index.astro     the contents page — all four projects live here
+    index.astro          landing: name, line, and the projects in a ring
+    work/index.astro     the Work wall, one tile per project
+    work/[...slug].astro renders each project file into a page
     about.astro  more.astro  404.astro
-  layouts/               the page frames
-  components/            the reusable pieces used inside case studies
+    sitemap.xml.ts       list of pages for search engines (automatic)
+    robots.txt.ts        tells crawlers the site is open (automatic)
+  layouts/
+    Base.astro           every page's <head>: title, previews, structured data
+    CaseStudy.astro      the frame around a project page
+  components/            pieces used inside project files (Figure, Pair, Gallery, ...)
   styles/
-    tokens.css           EVERY DESIGN DECISION — colour, type, spacing, motion
+    tokens.css           EVERY design value: colour, type, spacing, motion
     base.css             element styles; reads tokens only
-  lib/url.js             internal-link helper (see "Deploy" below)
+  lib/url.js             href() / asset(): every internal link goes through these
 public/
-  fonts/                 Figtree, Beth Ellen, Optician Sans — all SIL OFL
-  images/                put your exported images here
+  fonts/                 Figtree, Beth Ellen, Optician Sans, each with its licence
+  images/                project images; images/og/ holds the link previews
+  portfolio/             the old deck pages. An archive: keep it (see CLAUDE.md)
+scripts/
+  check-tokens.mjs       fails if a component uses a raw colour or size
+  smoke.mjs              fails if the built site has a broken page, link or redirect
+.parked/                 work in progress and originals, never deployed
+                         (VESPER waits here as 02-vesper.mdx)
 ```
 
 ---
 
-## Edit copy
+## Edit a project
 
-All four case studies are `.mdx` files in `src/content/work/`. An `.mdx` file is
-Markdown that can also contain components. You never need to touch a layout to change
-words.
+Each project is one `.mdx` file in `src/content/work/`: Markdown that can also hold
+components. The file name is the page address, so `01-oops.mdx` is `/work/01-oops/`.
 
-Each file has two parts.
+**The frontmatter** (between the two `---` lines) is the structured part: `title`,
+`venue` (the "where" line on the wall and under the title), `about` (the tile text),
+`role`, `dates`, `concepts`, `skills`, `tools`, `question`, `sections`, `thumb` and so
+on. `src/content.config.ts` lists every field with a comment saying what it is for.
+Mistype one and the build stops and names the file and field.
 
-**1. The frontmatter** — everything between the two `---` lines at the top. This is
-structured data: the title, dates, role, and the one-line "instrument" that shows on the
-home page.
+**The body** is the page itself, in `<Section>` blocks whose ids match `sections` in
+the frontmatter. Components need no import line. Copy a usage from an existing project
+rather than writing one from scratch.
 
-```yaml
----
-number: "01"
-title: Seeing Information in Transport Systems
-shortTitle: Transport signage        # used where space is tight
-accent: signage                      # which project colour to use
-dates: March – June 2022
-projectType: Academic, group
-role: Co-author
-instrument: A three-tier marking scheme for misremembered station names.
-question: How much does a person take in at once…
-sections:                            # the left-hand orientation rail
-  - { id: question, label: The question }
-  …
----
-```
+Where something is not known yet, write `TODO(elina): ...` in the text rather than a
+guess. It shows on the page, and the deploy check lists it as a warning.
 
-If you mistype a field name or leave one out, the build stops and tells you which file
-and which field. That is deliberate — the rules live in `src/content.config.ts`.
+### Images
 
-**2. The body** — the case study itself. Plain Markdown for prose, wrapped in five
-`<Section>` blocks that never change order:
-
-> the question → what counts as good → the method → what it showed → what it means
-
-You can write normal Markdown inside them: `**bold**`, `*italic*`, `[links](…)`, lists.
-
-### The components you can use in a case study
-
-You do **not** need to import these. They are available in every `.mdx` file in
-`src/content/work/`. (If you want to add a new one, register it in the `components`
-object at the bottom of `src/pages/work/[...slug].astro`.)
-
-| Component | What it is | Use it |
-|---|---|---|
-| `<Section>` | one of the five fixed parts | always, five per case study |
-| `<Method>` + `<Step>` | the numbered process run | once per case study |
-| `<Findings>` | large percentage figures | where you have numbers |
-| `<Compare>` | two options judged against named criteria | Patchwork, Arena |
-| `<Figure>` | an image, or a marked placeholder | anywhere |
-
-Copy an existing usage from one of the four files rather than writing one from scratch —
-they are all commented.
-
-**`<Step wide>`** puts the step number above the content instead of beside it, which
-gives the step full width. Use it when a step holds a `<Compare>`.
-
----
-
-## Swap images
-
-Right now every image is a dashed placeholder showing its aspect ratio and a caption
-describing what belongs there. To replace one:
-
-1. Put the file in `public/images/` — e.g. `public/images/pearl-rig.jpg`.
-2. Add a `src` to the `<Figure>`:
+Put the file in `public/images/<project>/` and point a `<Figure>` at it:
 
 ```mdx
-<Figure
-  src="/images/pearl-rig.jpg"
-  ratio="16/9"
-  caption="PEARL experiment setup: printed sign and LED sign rigs."
-/>
+<Figure src="/images/oops/rig.jpg" ratio="auto" w={1024} h={576}
+  alt="What is actually in the picture, for someone who cannot see it." />
 ```
 
-The `caption` doubles as the image's alt text, so write it as a description of what is
-actually in the picture, not as a label.
+`ratio="auto"` keeps the image's own shape and needs its real `w` and `h`, so the page
+does not jump while it loads. There are no visible captions; the `alt` carries the
+description. Keep files small: JPG for photographs, WebP when you need transparency.
+Anything over about 300 KB is worth shrinking.
 
-Keep `ratio` matching the real image (`16/9`, `4/3`, `1/1`, `3/2`) so the page does not
-jump while the image loads.
+### Link previews
+
+When a page is pasted into LinkedIn or iMessage, the preview picture is
+`public/images/og/<accent>.jpg` (1200 x 630), named after the project's `accent`, not
+its number, so renumbering never breaks it. A project without one uses the site card,
+`public/images/og-card.png`.
+
+---
+
+## Renumber or add a project
+
+Project numbers are in the file names, so moving one changes its address. Old addresses
+must keep working:
+
+1. Rename with `git mv` and update `number` and `order` in each file.
+2. In `astro.config.mjs`, under `redirects`, point every old address at the new one.
+   A redirect may never use the address of a page that exists.
+3. Run `npm test`. The smoke check fails if any old address leads nowhere.
 
 ---
 
 ## Change a design value
 
-**Everything is in `src/styles/tokens.css`.** One file, heavily commented. Nothing
-outside it should contain a raw colour or size — if you find one, that is a bug.
+Everything lives in `src/styles/tokens.css`, with the reasoning beside each value. A
+component never holds a raw colour or size; the token check enforces it. The few
+justified exceptions carry a `/* literal-ok: why */` comment.
 
-Some examples:
-
-```css
---ink:       #000000;   /* body and heading colour */
---field:     #F4F2ED;   /* the cream ground behind exhibits */
---size-4:    18px;      /* primary body size */
---measure:   62ch;      /* how long a line of text is allowed to get */
---space-8:   64px;      /* the big vertical gaps */
-```
-
-Change the value, save, and the whole site follows.
-
-### The three typefaces
-
-| Token | Face | Used for |
-|---|---|---|
-| `--font-text` | Figtree | everything that has to be read, including the question opening a project |
-| `--font-figure` | Optician Sans | digits only — 01–04, percentages, thresholds |
-| `--font-hand` | Beth Ellen | the written half: the landing name and the page titles, lowercase |
-
-To set something in the written half, add `class="script"`. Page titles only — a
-sentence in a hand is a reading tax, not a flourish.
-
-Instrument Serif was removed on 2026-11-26 when the question moved to Figtree and
-nothing else used it.
-
-### The ✧ cursor
-
-The ✧ is the mouse pointer, not a bullet. It is an outline while you read and fills
-in over anything clickable — the only hover feedback on the site.
-
-It lives at the bottom of `src/styles/base.css`, drawn as an inline SVG data URI, so
-there is no image file and nothing to break when the base path changes. To change its
-shape, edit the `STAR` path; to change its size, edit the `width`/`height`/`viewBox`
-and keep the hotspot numbers (`12 12`) at the centre.
-
-Touch devices get the normal cursor — there is nothing to point with.
-
-### The one rule to keep
-
-Body text on this site is at **7:1 contrast or better** against its background. The site
-argues, in case study 01, that luminance contrast is the primary driver of readability —
-so it cannot fail its own check.
-
-If you change a colour that touches text, verify it. Paste both values into any contrast
-checker (e.g. WebAIM) and confirm 7:1 or higher. The current ratios are recorded in
-comments next to each token, and the lowest anywhere on the site is 7.05:1.
-
-Note the trap I already fell into: the accent colours are used on the **cream** field,
-not on white, and a value that passes on white can fail on cream. `--accent-ink` is
-computed against `--field` for exactly that reason.
-
-### Project accent colours
-
-Each case study gets one accent, sampled from that project's own material. They appear
-only inside case studies — never on the home page chassis, the nav, or the footer. To
-change one, edit the `[data-accent="…"]` lines near the bottom of `tokens.css`. Each
-accent is a pair: `--accent` for rules and marks, `--accent-ink` for anything that has to
-carry a word.
+Body text is at **7:1 contrast or better** against its background, stricter than the
+usual standard. The measured ratio is recorded next to each colour. Change a colour
+that touches text and you must recompute and update that number.
 
 ---
 
-## Deploy to GitHub Pages
+## What stops a bad deploy
 
-**1. Set two values in `astro.config.mjs`.**
+Every push to `main` runs `.github/workflows/deploy.yml`, which does this in order:
 
-```js
-const SITE = 'https://YOUR-USERNAME.github.io';
-const BASE = '/elina-portfolio/';      // must match the repo name, with slashes
+1. **Token check**: no raw colours or sizes in components.
+2. **Build**: every page renders.
+3. **Smoke test** (`scripts/smoke.mjs`) on the built site:
+   - every internal link, image, video and font points at a real file
+   - every old project address still forwards to a live page
+   - every page has a language, title, description and exactly one main heading
+   - every image has alt text
+   - the structured data is valid and the sitemap lists only real pages
+   - no em dash in text a reader sees
+
+If any step fails, nothing is published and the live site stays as it was. The failure
+and its reason are in the repo's **Actions** tab.
+
+---
+
+## Undo a bad deploy
+
+If something wrong did go live, put the previous version back:
+
+```bash
+git revert HEAD          # makes a new commit that undoes the last one
+git push                 # the site rebuilds from it within a few minutes
 ```
 
-If you name the repo `YOUR-USERNAME.github.io`, the site is served at the root instead,
-and `BASE` becomes `'/'`.
+To undo more than the last commit, `git log --oneline` to find the last good one, then
+`git revert <its-id>..HEAD`. Revert never deletes history, so the undone work can be
+brought back later. Do not use `git reset --hard` on `main`.
 
-**2. Push to GitHub**, on a branch called `main`.
+You can also re-run an older deploy from the Actions tab (open the run, then
+"Re-run all jobs"), but the next push will replace it again.
 
-**3. In the repo: Settings → Pages → Build and deployment → Source → "GitHub Actions".**
-Once only.
+---
 
-Every push to `main` now rebuilds and republishes. The workflow is
-`.github/workflows/deploy.yml`; you can watch runs in the repo's Actions tab. The live URL
-appears there and under Settings → Pages.
+## Search engines and AI assistants
 
-### Why internal links go through `href()`
+- **`/sitemap.xml`** lists every real page and updates itself from the project files.
+- **`/robots.txt`** says the whole site may be read. Crawlers only read it at the root
+  of a domain, so on GitHub Pages it takes effect once the site has its own domain.
+- **Structured data**: every page carries a hidden block saying whose site this is
+  (name, LinkedIn, GitHub), and each project page adds the project's title,
+  description, picture and concepts. It is built in `layouts/Base.astro` and
+  `layouts/CaseStudy.astro` from the same frontmatter as the page, so it cannot drift.
+  Only facts already on the site go in.
+- The 404 page asks not to be listed.
 
-GitHub Pages serves a project repo from a sub-path (`/elina-portfolio/`), so a hard-coded
-`href="/about/"` would 404. Every internal link uses the helper in `src/lib/url.js`:
+---
 
-```astro
-<a href={href('/about/')}>About</a>
-```
+## Deploy settings
 
-Write links that way and changing `BASE` will never break them.
+`astro.config.mjs` works out the address for each host:
 
-### Linking between case studies
+- **GitHub Pages** (live): served from `/elina-portfolio/`. Every internal link must
+  go through `href()` in `src/lib/url.js`, or it will 404 there. In `.mdx` files,
+  link to another project with a relative path such as `../03-saveeat/`.
+- **Netlify** (`netlify.toml`) builds the same commit at the root of its own domain.
+  Set `PUBLIC_SITE` there if a custom domain is attached.
 
-Inside an `.mdx` file, link to another case study with a **relative** path:
-
-```markdown
-the same instinct as [Patchwork](../02-patchwork/)
-```
-
-Relative links work whatever `BASE` is set to. Do not write `/work/02-patchwork/` —
-that would 404 on GitHub Pages. In `.astro` files, use the `href()` helper instead.
+GitHub Pages is set up once in the repo: Settings, Pages, Source: "GitHub Actions".

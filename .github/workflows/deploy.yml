@@ -1,4 +1,5 @@
-# Builds the site and publishes it to GitHub Pages on every push to main.
+# Builds the site, checks it, and publishes it to GitHub Pages on every push
+# to main. A failed check means nothing is published.
 #
 # One-time setup in the repo, after the first push:
 #   Settings -> Pages -> Build and deployment -> Source: "GitHub Actions"
@@ -31,7 +32,14 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run build
+      # The checks. If any of these fails, the run stops here and the site
+      # that is live now stays live. See scripts/smoke.mjs for the list.
+      - name: Style rules (token check)
+        run: npm run check:tokens
+      - name: Build
+        run: npm run build
+      - name: Smoke test the built site
+        run: npm run test:smoke
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

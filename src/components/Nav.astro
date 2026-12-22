@@ -10,14 +10,14 @@ const links = [
 ---
 <header class="site-nav">
   <div class="page site-nav__inner">
-    <a class="site-nav__name" href={href('/')}>
+    <a class="site-nav__name hit" href={href('/')}>
         Elina J. Lee
     </a>
     <nav aria-label="Primary">
       <ul>
         {links.map((l) => (
           <li>
-            <a href={href(l.p)} aria-current={isOn(l.p) ? 'page' : undefined}>
+            <a class="hit" href={href(l.p)} aria-current={isOn(l.p) ? 'page' : undefined}>
               <span class="figure-num site-nav__num" aria-hidden="true">{l.n}</span>
               <span class="site-nav__word">{l.label}</span>
             </a>
